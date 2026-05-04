@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MLB 成績ビューア</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="header-top">
+          <h1>MLB 成績ビューア</h1>
+          <button id="themeToggle" class="ghost-button" type="button">ダークモード</button>
+        </div>
+        <p class="description">
+          大谷選手などの最新シーズン成績を、自動更新で確認できます。
+        </p>
+      </header>
+
+      <section id="controlsSection" class="controls">
+        <label for="playerSelect">選手を選ぶ</label>
+        <select id="playerSelect"></select>
+
+        <label for="seasonInput">シーズン</label>
+        <input id="seasonInput" type="number" min="1900" max="2100" />
+
+        <button id="loadButton">成績を更新</button>
+      </section>
+
+      <section class="meta">
+        <p id="playerLinkRow">
+          選手ページ:
+          <a id="playerLink" href="#" target="_blank" rel="noopener noreferrer">-</a>
+        </p>
+        <p id="statusText">データを読み込み中...</p>
+        <p id="lastUpdated">最終更新: -</p>
+      </section>
+
+      <section id="statsSection" class="cards">
+        <article class="card">
+          <h2>打撃成績</h2>
+          <table>
+            <tbody id="hittingBody"></tbody>
+          </table>
+        </article>
+
+        <article class="card">
+          <h2>投手成績</h2>
+          <table>
+            <tbody id="pitchingBody"></tbody>
+          </table>
+        </article>
+      </section>
+
+      <section id="rankingSection" class="card ranking-card">
+        <h2>MLB全体ランキング Top10</h2>
+        <div class="ranking-controls">
+          <label for="leagueSelect">リーグ</label>
+          <select id="leagueSelect">
+            <option value="all">MLB全体</option>
+            <option value="103">アメリカン・リーグ</option>
+            <option value="104">ナショナル・リーグ</option>
+          </select>
+          <label for="rankingMetric">ランキング指標</label>
+          <select id="rankingMetric">
+            <option value="avg">打率</option>
+            <option value="homeRuns">本塁打</option>
+            <option value="ops">OPS</option>
+            <option value="rbi">打点</option>
+            <option value="era">防御率</option>
+            <option value="gamesPitched">登板数</option>
+            <option value="strikeOuts">奪三振</option>
+          </select>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>順位</th>
+              <th>選手</th>
+              <th>チーム</th>
+              <th>指標</th>
+            </tr>
+          </thead>
+          <tbody id="rankingBody"></tbody>
+        </table>
+      </section>
+
+      <section class="note">
+        <h3>使い方メモ</h3>
+        <ul>
+          <li>10分ごとに自動更新します。</li>
+          <li>「成績を更新」を押すと、すぐ最新データを再取得します。</li>
+          <li>スマホではこのページをホーム画面に追加すると見やすくなります。</li>
+          <li>一部の詳細指標が取得できない選手は「-」で表示されます。</li>
+        </ul>
+      </section>
+    </main>
+    <nav class="mobile-bottom-nav" aria-label="モバイルナビゲーション">
+      <button type="button" class="nav-item is-active" data-target="controlsSection">設定</button>
+      <button type="button" class="nav-item" data-target="statsSection">成績</button>
+      <button type="button" class="nav-item" data-target="rankingSection">ランキング</button>
+    </nav>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
